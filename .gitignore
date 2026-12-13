@@ -1,0 +1,17 @@
+# Secrets (API keys: OpenAI, HuggingFace, etc.)
+.env
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local HuggingFace model downloads (if you set a local cache folder)
+.cache/
+models/
+
+# Editor / OS files
+.vscode/
+.DS_Store
