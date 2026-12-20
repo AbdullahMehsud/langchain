@@ -29,5 +29,5 @@ result = chain.invoke({
     'topic': 'Artificial Intelligence'  
 })  
 
-final_output = parser.parse(result.text)
-print(final_output)
+print(result)
+print(type(result))
