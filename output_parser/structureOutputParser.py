@@ -9,7 +9,6 @@ load_dotenv()
 
 model = ChatGoogleGenerativeAI(model="gemini-flash-latest")
 
-parser = StructuredOutputParser() 
 
 schema = [
     ResponseSchema(name="fact1", description="Fact 1 about the topic"),
@@ -30,5 +29,5 @@ result = chain.invoke({
     'topic': 'Artificial Intelligence'  
 })  
 
-final_output = parser.parse(result)
+final_output = parser.parse(result.text)
 print(final_output)
