@@ -22,9 +22,17 @@ template = PromptTemplate(
     partial_variables={'format_instruction': parser.get_format_instructions()}
 )
 
-prompt = template.invoke({'place': 'pakistan'})
+# prompt = template.invoke({'place': 'pakistan'})
 
-result = model.invoke(prompt)
+# result = model.invoke(prompt)
 
-final_output = parser.parse(result.text)
-print(final_output)
+# final_output = parser.parse(result.text)
+# print(final_output)
+
+chain = template | model | parser
+
+result = chain.invoke({
+    'place': 'pakistan' 
+})
+
+print(result)
