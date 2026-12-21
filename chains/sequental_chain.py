@@ -24,4 +24,4 @@ result = chain.invoke({
 
 print(result)
 
-# chain.get_graph().print_ascii()
+chain.get_graph().print_ascii()

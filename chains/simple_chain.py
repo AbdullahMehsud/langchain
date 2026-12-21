@@ -20,3 +20,5 @@ result = chain.invoke({
 })
 
 print(result)
+
+chain.get_graph().print_ascii()
