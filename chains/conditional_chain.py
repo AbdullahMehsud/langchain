@@ -17,7 +17,7 @@ class feedback(BaseModel):
 parser2 = PydanticOutputParser(pydantic_object=feedback)
 
 prompt1 = PromptTemplate(
-    template='Classify the following sentiment of the following feedback into positive, negative, or neutral: \n {feedback} \n format_instruction: {format_instruction}',
+    template='Classify the following sentiment of the following feedback into positive or negative: \n {feedback} \n format_instruction: {format_instruction}',
     input_variables=['feedback'],
     partial_variables={'format_instruction': parser2.get_format_instructions()}
     )
@@ -25,7 +25,7 @@ prompt1 = PromptTemplate(
 classifier_chain = prompt1 | model | parser2
 
 prompt2 = PromptTemplate(
-    template = 'Write appropriate response to this possitive feedback: \n {feedback}',
+    template = 'Write appropriate response to this positive feedback: \n {feedback}',
     input_variables=['feedback']
 )
 
