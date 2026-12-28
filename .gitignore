@@ -15,3 +15,6 @@ models/
 # Editor / OS files
 .vscode/
 .DS_Store
+
+document_loaders/docs
+document_loaders/database_systems.pdf
